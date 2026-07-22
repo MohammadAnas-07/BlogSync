@@ -1,10 +1,15 @@
-const errorHandler = (err,req,res,next)=>{
-    console.error(err)
+const errorHandler = (err, req, res, next) => {
+    const statusCode = err.statusCode || 500;
 
-    return res.status(500).json({
+    return res.status(statusCode).json({
         success: false,
         message: err.message || "Internal Server Error",
-    })
-}
+        data: null,
+        errors: [],
+        ...(process.env.NODE_ENV === "development" && {
+            stack: err.stack,
+        }),
+    });
+};
 
-export default errorHandler
+export default errorHandler;
